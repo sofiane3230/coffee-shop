@@ -1,0 +1,146 @@
+---
+---
+
+<section
+  class="relative pt-32 lg:pt-40 pb-24 lg:pb-32 overflow-hidden bg-gradient-to-br from-forest-700 via-forest-600 to-espresso-800"
+>
+  <div class="grain absolute inset-0"></div>
+
+  <!-- decorative blobs -->
+  <div
+    class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-forest-400/20 blur-3xl"
+  ></div>
+  <div
+    class="absolute -bottom-32 -right-20 w-[34rem] h-[34rem] rounded-full bg-espresso-400/10 blur-3xl"
+  ></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 text-cream-50">
+      <span
+        class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-50/10 border border-cream-50/15 text-xs uppercase tracking-widest font-medium mb-8"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-cream-300 animate-pulse"></span>
+        Nouvelle saison · Récolte 2026
+      </span>
+
+      <h1
+        class="reveal reveal-delay-1 font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[1.05] tracking-tight"
+      >
+        Chaque grain<br />
+        <span class="italic text-cream-200">raconte</span> une histoire.
+      </h1>
+
+      <p
+        class="reveal reveal-delay-2 mt-8 max-w-xl text-lg text-cream-100/80 leading-relaxed"
+      >
+        Verdant, c'est l'art du café de spécialité depuis 1971.
+        Des origines triées sur le volet, une torréfaction artisanale,
+        et le savoir-faire de nos baristas, dans plus de 240 boutiques en France.
+      </p>
+
+      <div class="reveal reveal-delay-3 mt-10 flex flex-wrap gap-4">
+        <a
+          href="#menu"
+          class="inline-flex items-center gap-2 bg-cream-50 hover:bg-cream-100 text-espresso-800 text-sm font-semibold px-7 py-4 rounded-full transition-all hover:shadow-2xl hover:shadow-cream-50/20"
+        >
+          Voir le menu
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a
+          href="#boutiques"
+          class="inline-flex items-center gap-2 border border-cream-50/30 hover:border-cream-50/60 text-cream-50 text-sm font-semibold px-7 py-4 rounded-full transition-colors"
+        >
+          Trouver un café
+        </a>
+      </div>
+
+      <div class="reveal reveal-delay-4 mt-14 flex items-center gap-8 text-cream-50">
+        <div>
+          <p class="font-display text-3xl">240+</p>
+          <p class="text-xs uppercase tracking-wider text-cream-100/60 mt-1">Boutiques</p>
+        </div>
+        <div class="w-px h-12 bg-cream-50/15"></div>
+        <div>
+          <p class="font-display text-3xl">14</p>
+          <p class="text-xs uppercase tracking-wider text-cream-100/60 mt-1">Origines</p>
+        </div>
+        <div class="w-px h-12 bg-cream-50/15"></div>
+        <div>
+          <p class="font-display text-3xl">100%</p>
+          <p class="text-xs uppercase tracking-wider text-cream-100/60 mt-1">Arabica</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coffee photo -->
+    <div class="lg:col-span-5 relative flex justify-center reveal reveal-delay-2">
+      <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[26rem] lg:h-[26rem]">
+        <!-- soft halo -->
+        <div class="absolute -inset-6 rounded-full bg-cream-200/15 blur-3xl"></div>
+
+        <!-- steam -->
+        <div class="absolute left-1/2 -translate-x-1/2 -top-6 flex gap-3 z-10 pointer-events-none">
+          <span class="block w-2 h-12 bg-cream-50/40 rounded-full blur-sm steam-1"></span>
+          <span class="block w-2 h-16 bg-cream-50/40 rounded-full blur-sm steam-2"></span>
+          <span class="block w-2 h-10 bg-cream-50/40 rounded-full blur-sm steam-3"></span>
+        </div>
+
+        <!-- circular photo -->
+        <div class="relative w-full h-full rounded-full overflow-hidden ring-1 ring-cream-50/15 shadow-2xl shadow-espresso-900/50">
+          <img
+            src="/images/hero.jpg"
+            alt="Tasse de café latte art entourée de plantes"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-tr from-espresso-900/30 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- floating badge -->
+        <div class="absolute -bottom-4 -left-4 sm:bottom-2 sm:-left-6 bg-cream-50 text-espresso-800 rounded-2xl px-5 py-3 shadow-2xl flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-forest-500 flex items-center justify-center text-cream-50">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-display text-sm leading-tight">Récolte 2026</p>
+            <p class="text-[11px] text-espresso-700/70">Édition limitée</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- scrolling marquee -->
+  <div class="relative mt-20 border-y border-cream-50/10 py-5 overflow-hidden">
+    <div class="flex gap-12 whitespace-nowrap animate-[marquee_30s_linear_infinite]">
+      {
+        Array.from({ length: 2 }).map(() => (
+          <div class="flex items-center gap-12 text-cream-50/40 font-display italic text-xl">
+            <span>Éthiopie Yirgacheffe</span>
+            <span>·</span>
+            <span>Colombie Supremo</span>
+            <span>·</span>
+            <span>Guatemala Huehuetenango</span>
+            <span>·</span>
+            <span>Brésil Cerrado</span>
+            <span>·</span>
+            <span>Kenya AA</span>
+            <span>·</span>
+            <span>Costa Rica Tarrazú</span>
+            <span>·</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>

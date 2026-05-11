@@ -1,0 +1,168 @@
+---
+const stores = [
+  {
+    city: "Paris",
+    name: "Verdant Saint-Sulpice",
+    address: "12 place Saint-Sulpice, 75006",
+    hours: "07h00 — 21h00",
+    tag: "Flagship",
+  },
+  {
+    city: "Lyon",
+    name: "Verdant Mercière",
+    address: "8 rue Mercière, 69002",
+    hours: "07h30 — 20h00",
+    tag: "Atelier de torréfaction",
+  },
+  {
+    city: "Bordeaux",
+    name: "Verdant Chartrons",
+    address: "45 rue Notre-Dame, 33000",
+    hours: "08h00 — 19h30",
+    tag: null,
+  },
+  {
+    city: "Marseille",
+    name: "Verdant Vieux-Port",
+    address: "3 quai du Port, 13002",
+    hours: "07h00 — 22h00",
+    tag: null,
+  },
+  {
+    city: "Nantes",
+    name: "Verdant Graslin",
+    address: "2 place Graslin, 44000",
+    hours: "07h30 — 20h00",
+    tag: "Nouveauté",
+  },
+  {
+    city: "Lille",
+    name: "Verdant Vieux-Lille",
+    address: "27 rue de la Monnaie, 59800",
+    hours: "08h00 — 19h00",
+    tag: null,
+  },
+];
+
+---
+
+<section id="boutiques" class="relative py-24 lg:py-32 bg-espresso-800 text-cream-50 overflow-hidden">
+  <div class="grain absolute inset-0"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-cream-200 font-semibold mb-4">
+          Nos boutiques
+        </p>
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight max-w-2xl">
+          240 cafés, une seule<br />
+          <span class="italic text-cream-200">obsession</span>.
+        </h2>
+      </div>
+      <div class="max-w-md">
+        <p class="text-cream-100/70 leading-relaxed">
+          De Lille à Marseille, retrouvez le café Verdant à deux pas de chez vous,
+          du lundi au dimanche.
+        </p>
+        <div class="mt-6 flex gap-2 p-1 bg-espresso-700/60 rounded-full max-w-md">
+          <input
+            type="text"
+            placeholder="Votre ville ou code postal"
+            class="flex-1 bg-transparent px-4 py-2.5 text-sm placeholder:text-cream-100/40 focus:outline-none"
+          />
+          <button class="bg-cream-50 text-espresso-800 px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-cream-100 transition-colors">
+            Rechercher
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wide ambience photo with stats overlay -->
+    <div class="relative rounded-3xl overflow-hidden aspect-[16/9] sm:aspect-[21/9] mb-16 border border-cream-50/10">
+      <img
+        src="/images/shop.jpg"
+        alt="Devanture d'une boutique Verdant"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-tr from-espresso-900/85 via-espresso-900/40 to-transparent"></div>
+
+      <div class="absolute inset-0 flex flex-col justify-between p-6 sm:p-10">
+        <div class="flex items-center gap-2 text-cream-100/80 text-xs uppercase tracking-[0.25em] font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-forest-300 animate-pulse"></span>
+          Ouvert aujourd'hui
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 sm:gap-12 max-w-2xl">
+          <div>
+            <p class="font-display text-4xl sm:text-5xl">240</p>
+            <p class="text-xs uppercase tracking-wider text-cream-100/70 mt-1">Boutiques en France</p>
+          </div>
+          <div>
+            <p class="font-display text-4xl sm:text-5xl">68</p>
+            <p class="text-xs uppercase tracking-wider text-cream-100/70 mt-1">Villes desservies</p>
+          </div>
+          <div>
+            <p class="font-display text-4xl sm:text-5xl">7j/7</p>
+            <p class="text-xs uppercase tracking-wider text-cream-100/70 mt-1">Du matin au soir</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section title for the stores grid -->
+    <div class="flex items-end justify-between gap-6 mb-8">
+      <h3 class="font-display text-2xl sm:text-3xl text-cream-50">
+        Quelques adresses<span class="italic text-cream-200"> à découvrir</span>
+      </h3>
+      <a
+        href="#"
+        class="hidden sm:inline-flex items-center gap-2 text-cream-200 font-semibold hover:gap-3 transition-all whitespace-nowrap"
+      >
+        Voir les 240 boutiques
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Stores list -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {
+        stores.map((s) => (
+          <article class="group bg-espresso-700/40 hover:bg-espresso-700/70 border border-cream-50/10 hover:border-cream-50/30 rounded-2xl p-5 transition-all cursor-pointer">
+            <div class="flex items-start justify-between mb-3">
+              <p class="text-xs uppercase tracking-wider text-cream-200/70">{s.city}</p>
+              {s.tag && (
+                <span class="text-[10px] uppercase tracking-wider px-2 py-1 rounded-full bg-forest-500 text-cream-50 font-semibold">
+                  {s.tag}
+                </span>
+              )}
+            </div>
+            <h4 class="font-display text-xl text-cream-50 mb-2">{s.name}</h4>
+            <p class="text-sm text-cream-100/70 mb-3">{s.address}</p>
+            <div class="flex items-center justify-between pt-3 border-t border-cream-50/10">
+              <span class="text-xs text-cream-100/60 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest-300"></span>
+                {s.hours}
+              </span>
+              <span class="text-xs text-cream-100/60 group-hover:text-cream-50 transition-colors">
+                Itinéraire →
+              </span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <a
+      href="#"
+      class="sm:hidden mt-6 inline-flex items-center gap-2 text-cream-200 font-semibold hover:gap-3 transition-all"
+    >
+      Voir les 240 boutiques
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+  </div>
+</section>

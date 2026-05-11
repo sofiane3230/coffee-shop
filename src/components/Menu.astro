@@ -1,0 +1,135 @@
+---
+const categories = ["Signatures", "Café chaud", "Boissons froides", "Pâtisseries"];
+
+const products = [
+  {
+    name: "Caramel Macchiato",
+    desc: "Espresso vanille, mousse de lait et caramel maison.",
+    price: "5,40",
+    badge: "Best-seller",
+    image: "/images/caramel-macchiato.jpg",
+  },
+  {
+    name: "Cold Brew Floral",
+    desc: "Infusion lente 18h, notes de jasmin et d'agrumes.",
+    price: "4,90",
+    badge: "Nouveau",
+    image: "/images/cold-brew.jpg",
+  },
+  {
+    name: "Espresso Verdant",
+    desc: "Notre signature, intense et velouté, 100% arabica.",
+    price: "2,80",
+    badge: null,
+    image: "/images/espresso.jpg",
+  },
+  {
+    name: "Latte Pistache",
+    desc: "Lait vapeur, sirop de pistache de Sicile, éclats torréfiés.",
+    price: "5,60",
+    badge: "Saison",
+    image: "/images/latte-pistache.jpg",
+  },
+  {
+    name: "Flat White",
+    desc: "Double ristretto et micro-mousse soyeuse.",
+    price: "4,30",
+    badge: null,
+    image: "/images/flat-white.jpg",
+  },
+  {
+    name: "Frappé Mocha",
+    desc: "Glace pilée, chocolat noir 70%, espresso et crème fouettée.",
+    price: "5,80",
+    badge: null,
+    image: "/images/frappe-mocha.jpg",
+  },
+];
+---
+
+<section id="menu" class="relative py-24 lg:py-32 bg-cream-50">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-forest-500 font-semibold mb-4">
+          Notre carte
+        </p>
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-espresso-800 leading-tight max-w-2xl">
+          Des recettes pensées<br />
+          comme des <span class="italic text-forest-500">œuvres</span>.
+        </h2>
+      </div>
+      <p class="text-espresso-700/80 max-w-md leading-relaxed">
+        Du matin froid à l'après-midi gourmand, chaque boisson est préparée
+        à la commande par nos baristas formés à l'École Verdant.
+      </p>
+    </div>
+
+    <!-- categories tabs -->
+    <div class="flex flex-wrap gap-3 mb-12">
+      {
+        categories.map((c, i) => (
+          <button
+            class={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
+              i === 0
+                ? "bg-espresso-800 text-cream-50"
+                : "bg-cream-100 text-espresso-700 hover:bg-cream-200"
+            }`}
+          >
+            {c}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- product grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        products.map((p) => (
+          <article class="group bg-white rounded-3xl p-6 border border-espresso-100 hover:border-forest-300 hover:shadow-xl hover:shadow-espresso-200/40 transition-all duration-300">
+            <div class="relative aspect-square mb-5 rounded-2xl overflow-hidden bg-cream-100">
+              <img
+                src={p.image}
+                alt={p.name}
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/20 to-transparent"></div>
+
+              {p.badge && (
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-forest-500 text-cream-50 text-[10px] uppercase tracking-wider font-semibold shadow-lg">
+                  {p.badge}
+                </span>
+              )}
+            </div>
+
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <h3 class="font-display text-xl text-espresso-800">{p.name}</h3>
+              <span class="font-semibold text-forest-500 whitespace-nowrap">{p.price} €</span>
+            </div>
+            <p class="text-sm text-espresso-700/70 leading-relaxed">{p.desc}</p>
+
+            <button class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-cream-100 hover:bg-espresso-800 hover:text-cream-50 text-espresso-800 text-sm font-semibold py-3 rounded-full transition-all">
+              Ajouter au panier
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 text-center">
+      <a
+        href="#"
+        class="inline-flex items-center gap-2 text-forest-500 font-semibold hover:gap-3 transition-all"
+      >
+        Découvrir toute la carte
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

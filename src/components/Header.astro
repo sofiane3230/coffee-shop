@@ -1,0 +1,107 @@
+---
+const navItems = [
+  { label: "Menu", href: "#menu" },
+  { label: "Notre histoire", href: "#histoire" },
+  { label: "Boutiques", href: "#boutiques" },
+  { label: "Fidélité", href: "#fidelite" },
+];
+---
+
+<header
+  class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-cream-50/80 border-b border-espresso-100"
+>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-3 group">
+      <span
+        class="w-10 h-10 rounded-full bg-forest-500 flex items-center justify-center shadow-sm transition-transform group-hover:scale-105"
+      >
+        <svg viewBox="0 0 64 64" class="w-6 h-6 text-cream-50" fill="currentColor">
+          <path d="M20 26h22v8a10 10 0 0 1-10 10h-2a10 10 0 0 1-10-10z" />
+          <path
+            d="M42 28h3a5 5 0 0 1 0 10h-3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          />
+          <path
+            d="M26 18c0 3-3 3-3 6M32 18c0 3-3 3-3 6M38 18c0 3-3 3-3 6"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
+      <span class="font-display text-2xl tracking-wide text-espresso-800">Verdant</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-10">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="text-sm font-medium text-espresso-700 hover:text-forest-500 transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 hover:after:w-full after:bg-forest-500 after:transition-all"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button
+        class="hidden sm:inline-flex text-sm font-medium text-espresso-700 hover:text-forest-500 transition-colors px-4 py-2"
+      >
+        Connexion
+      </button>
+      <a
+        href="#fidelite"
+        class="inline-flex items-center gap-2 bg-forest-500 hover:bg-forest-600 text-cream-50 text-sm font-semibold px-5 py-2.5 rounded-full transition-all hover:shadow-lg hover:shadow-forest-500/20"
+      >
+        Rejoindre
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+
+      <button
+        id="menu-toggle"
+        class="lg:hidden p-2 -mr-2 text-espresso-700"
+        aria-label="Ouvrir le menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden bg-cream-50 border-t border-espresso-100"
+  >
+    <nav class="px-6 py-4 flex flex-col gap-1">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="py-3 text-base font-medium text-espresso-700 hover:text-forest-500 border-b border-espresso-100 last:border-0"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  toggle?.addEventListener("click", () => {
+    menu?.classList.toggle("hidden");
+  });
+  document.querySelectorAll("#mobile-menu a").forEach((a) => {
+    a.addEventListener("click", () => menu?.classList.add("hidden"));
+  });
+</script>

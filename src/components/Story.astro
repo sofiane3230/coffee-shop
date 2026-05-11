@@ -1,0 +1,153 @@
+---
+const values = [
+  {
+    title: "Origine directe",
+    desc: "Nous achetons en direct auprès de 38 producteurs partenaires, dans 14 pays. Sans intermédiaire, sans compromis.",
+    icon: "globe",
+  },
+  {
+    title: "Torréfaction artisanale",
+    desc: "Chaque lot est torréfié dans notre atelier de Lyon, par profils, pour révéler les arômes uniques du grain.",
+    icon: "fire",
+  },
+  {
+    title: "Engagement durable",
+    desc: "Tasses compostables, lait local, gobelets consignés. 100% de nos cafés sont certifiés équitables.",
+    icon: "leaf",
+  },
+];
+
+const timeline = [
+  { year: "1971", event: "Ouverture du premier comptoir, rue Mercière à Lyon." },
+  { year: "1989", event: "Lancement de notre propre atelier de torréfaction." },
+  { year: "2003", event: "100ème boutique inaugurée à Paris, place Saint-Sulpice." },
+  { year: "2018", event: "Engagement carbone neutre sur toute la chaîne." },
+  { year: "2026", event: "240 boutiques, 14 origines, une obsession : le café parfait." },
+];
+---
+
+<section id="histoire" class="relative py-24 lg:py-32 overflow-hidden">
+  <!-- Top: editorial story -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="lg:col-span-6 relative">
+      <div class="relative aspect-[4/5] rounded-3xl overflow-hidden bg-espresso-900">
+        <img
+          src="/images/beans.jpg"
+          alt="Grains de café torréfiés"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/70 via-espresso-900/20 to-transparent"></div>
+
+        <!-- floating tag -->
+        <div class="absolute bottom-6 left-6 right-6 bg-cream-50/95 backdrop-blur rounded-2xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-forest-500 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6 text-cream-50">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0v-4m0-4V7" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-display text-base text-espresso-800">14 origines exclusives</p>
+            <p class="text-xs text-espresso-700/70">Tracées du producteur à la tasse</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <p class="text-xs uppercase tracking-[0.25em] text-forest-500 font-semibold mb-4">
+        Notre histoire
+      </p>
+      <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-espresso-800 leading-tight">
+        Une obsession <br />du <span class="italic text-forest-500">grain juste</span>.
+      </h2>
+
+      <div class="mt-8 space-y-5 text-espresso-700/85 leading-relaxed text-lg">
+        <p>
+          Tout a commencé en 1971 dans une petite rue pavée de Lyon. Trois amis,
+          un torréfacteur d'occasion, et l'envie de servir un café qui ne ressemble
+          à aucun autre. Cinquante ans plus tard, l'esprit n'a pas bougé.
+        </p>
+        <p>
+          Nous parcourons le monde pour rencontrer les producteurs, sélectionner
+          les meilleures parcelles et imaginer des profils de torréfaction sur mesure.
+          Le résultat ? Un café qui a du caractère, de la transparence, et du goût.
+        </p>
+      </div>
+
+      <a
+        href="#"
+        class="mt-8 inline-flex items-center gap-2 text-forest-500 font-semibold hover:gap-3 transition-all"
+      >
+        Découvrir nos torréfacteurs
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Values strip -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 mt-24">
+    <div class="grid md:grid-cols-3 gap-6">
+      {
+        values.map((v) => (
+          <div class="bg-cream-100 rounded-3xl p-8 border border-espresso-100/60 hover:bg-white hover:shadow-lg transition-all duration-300">
+            <div class="w-14 h-14 rounded-2xl bg-forest-500 flex items-center justify-center mb-6">
+              {v.icon === "globe" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-7 h-7 text-cream-50">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" stroke-linecap="round" />
+                </svg>
+              )}
+              {v.icon === "fire" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-7 h-7 text-cream-50">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3s4 4 4 8a4 4 0 11-8 0c0-2 1-3 2-4-1 4 2 4 2 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 14a5 5 0 1010 0c0-3-2-5-2-5" />
+                </svg>
+              )}
+              {v.icon === "leaf" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-7 h-7 text-cream-50">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 20s2-8 9-12c4-2 7-1 7-1s0 6-4 11-12 2-12 2z" />
+                  <path stroke-linecap="round" d="M4 20c5-5 10-9 14-11" />
+                </svg>
+              )}
+            </div>
+            <h3 class="font-display text-2xl text-espresso-800 mb-3">{v.title}</h3>
+            <p class="text-espresso-700/75 leading-relaxed">{v.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 mt-24">
+    <p class="text-xs uppercase tracking-[0.25em] text-forest-500 font-semibold mb-3 text-center">
+      Cinq décennies
+    </p>
+    <h3 class="font-display text-3xl sm:text-4xl text-espresso-800 text-center mb-14">
+      Les jalons de Verdant
+    </h3>
+
+    <div class="relative">
+      <div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-espresso-200 hidden md:block"></div>
+
+      <div class="space-y-10">
+        {
+          timeline.map((t, i) => (
+            <div class={`flex flex-col md:flex-row items-start gap-6 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
+              <div class="md:w-1/2 md:px-10">
+                <div class={`bg-white border border-espresso-100 rounded-2xl p-6 hover:border-forest-300 transition-colors ${i % 2 === 0 ? "md:text-right" : "md:text-left"}`}>
+                  <p class="font-display text-3xl text-forest-500 mb-1">{t.year}</p>
+                  <p class="text-espresso-700/80">{t.event}</p>
+                </div>
+              </div>
+              <div class="hidden md:flex items-center justify-center w-4 h-4 rounded-full bg-forest-500 ring-4 ring-cream-50 absolute left-1/2 -translate-x-1/2" style={`top: ${i * 168 + 30}px`}></div>
+              <div class="md:w-1/2"></div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
